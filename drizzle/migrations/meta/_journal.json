@@ -15,6 +15,13 @@
       "when": 1795698329270,
       "tag": "0001_restrict_menu_item_writes_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795969541078,
+      "tag": "0002_restrict_category_writes_to_admins",
+      "breakpoints": true
     }
   ]
 }
