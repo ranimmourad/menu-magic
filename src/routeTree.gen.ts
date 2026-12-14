@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Admin26102026RouteImport } from './routes/admin26102026'
+import { Route as ApiPublicJobsKeepAwakeRouteImport } from './routes/api/public/jobs/keep-awake'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const Admin26102026Route = Admin26102026RouteImport.update({
   path: '/admin26102026',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsKeepAwakeRoute = ApiPublicJobsKeepAwakeRouteImport.update({
+  id: '/api/public/jobs/keep-awake',
+  path: '/api/public/jobs/keep-awake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin26102026': typeof Admin26102026Route
+  '/api/public/jobs/keep-awake': typeof ApiPublicJobsKeepAwakeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin26102026': typeof Admin26102026Route
+  '/api/public/jobs/keep-awake': typeof ApiPublicJobsKeepAwakeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin26102026': typeof Admin26102026Route
+  '/api/public/jobs/keep-awake': typeof ApiPublicJobsKeepAwakeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin26102026'
+  fullPaths: '/' | '/admin26102026' | '/api/public/jobs/keep-awake'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin26102026'
-  id: '__root__' | '/' | '/admin26102026'
+  to: '/' | '/admin26102026' | '/api/public/jobs/keep-awake'
+  id: '__root__' | '/' | '/admin26102026' | '/api/public/jobs/keep-awake'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Admin26102026Route: typeof Admin26102026Route
+  ApiPublicJobsKeepAwakeRoute: typeof ApiPublicJobsKeepAwakeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Admin26102026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/keep-awake': {
+      id: '/api/public/jobs/keep-awake'
+      path: '/api/public/jobs/keep-awake'
+      fullPath: '/api/public/jobs/keep-awake'
+      preLoaderRoute: typeof ApiPublicJobsKeepAwakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Admin26102026Route: Admin26102026Route,
+  ApiPublicJobsKeepAwakeRoute: ApiPublicJobsKeepAwakeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
